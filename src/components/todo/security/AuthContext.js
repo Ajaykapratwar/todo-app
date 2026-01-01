@@ -17,13 +17,15 @@ export default function AuthProvider({ children }) {
 
     const [username, setUsername] = useState(null)
 
-    function login(userName, password) {
-        if(userName === 'ajay' && password === 'dummy') {
+    function login(username, password) {
+        if(username === 'ajay' && password === 'dummy') {
             setAuthenticated(true)
+            setUsername(username)
             return true
         }
         else {
             setAuthenticated(false)
+            setUsername(null)
             return false
         }
     }
@@ -33,9 +35,8 @@ export default function AuthProvider({ children }) {
     }
 
     return (
-        <AuthContext.Provider value={ { number, isAuthenticated, login, logout, username } }>
+        <AuthContext.Provider value={ { isAuthenticated, login, logout, username } }>
             { children }
         </AuthContext.Provider>
     )
 }
-
