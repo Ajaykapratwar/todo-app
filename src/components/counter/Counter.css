@@ -1,0 +1,44 @@
+/* const buttonStyle = {
+        fontSize: '30px',
+        backgroundColor: '#00a5ab',
+        width: '100px',
+        margin: '10px',
+        color: 'white',
+        padding: "15px",
+        borderRadius: '30px'
+    }; */
+
+.counterButton {
+        font-size: 30px;
+        background-color: #00a5ab;
+        width: 100px;
+        margin: 10px;
+        color: white;
+        padding: 15px;
+        border-radius: 30px;
+        border-width: 5px;
+        border-color: rebeccapurple;
+}
+
+.resetButton {
+        font-size: 30px;
+        background-color: #00a5ab;
+        width: 120px;
+        margin: 10px;
+        color: white;
+        padding: 15px;
+        border-radius: 30px;
+        border-width: 5px;
+        border-color: rebeccapurple;
+}
+
+.count {
+    font-size: 50px;
+    padding: 20px;
+}
+
+.totalCount {
+    font-size: 100px;
+    padding: 20px;
+    color: red;
+}

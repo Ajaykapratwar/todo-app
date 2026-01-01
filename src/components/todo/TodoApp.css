@@ -1,0 +1,26 @@
+label, input, button {
+    margin: 10px;
+    padding: 5px;
+}
+
+.successMessage {
+    background-color: green;
+}
+
+.errorMessage {
+    background-color: red;
+}
+
+#todoList {
+    background-color: rgba(46, 108, 87, 0.71);
+    text-align: right;
+    color: brown;
+}
+
+.footer {
+    bottom: 0;
+    position: absolute;
+    width: 100%;
+    height: 40px;
+    text-align: center;
+}
