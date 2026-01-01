@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom"
 import { deleteTodoById, retrieveAllTodosForUsername } from "./api/TodoApiService"
 import { useAuth } from "./security/AuthContext"
 
@@ -9,6 +10,8 @@ export default function ListTodosComponent() {
     const authContext = useAuth()
 
     const username = authContext.username
+
+    const navigate = useNavigate()
 
     console.log("Auth username:", username)
 
@@ -49,6 +52,12 @@ export default function ListTodosComponent() {
         .catch ((error) => errorResponse(error))
     }
 
+    function updateTodo(id) {
+        console.log("clicked " + id)
+
+        navigate(`/todo/${id}`)
+    }
+
     return (
         <div className="container">
             <h1>Things You Want To Do!</h1>
@@ -64,6 +73,7 @@ export default function ListTodosComponent() {
                             <th>Target Date</th>
                             <th>Done ?</th>
                             <th>Delete</th>
+                            <th>Update</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -78,6 +88,9 @@ export default function ListTodosComponent() {
                                         <td><button className="btn btn-warning" 
                                             onClick={ () => deleteTodo(todo.id) }>
                                             Delete</button></td>
+                                        <td><button className="btn btn-success" 
+                                            onClick={ () => updateTodo(todo.id) }>
+                                            Update</button></td>
                                     </tr>
                                 )
                             )
