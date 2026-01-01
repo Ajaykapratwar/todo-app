@@ -1,9 +1,16 @@
 import { useEffect, useState } from "react"
 import { deleteTodoById, retrieveAllTodosForUsername } from "./api/TodoApiService"
+import { useAuth } from "./security/AuthContext"
 
 export default function ListTodosComponent() {
 
     const today = new Date()
+
+    const authContext = useAuth()
+
+    const username = authContext.username
+
+    console.log("Auth username:", username)
 
     const targetDate = new Date(today.getFullYear()+12, today.getMonth(), today.getDate())
 
@@ -11,16 +18,20 @@ export default function ListTodosComponent() {
 
     const [message, setMessage] = useState(null)
 
-    useEffect( () => refreshTodos(), [] )
+    useEffect(() => {
+        if(username) {
+            refreshTodos()
+        }
+    }, [username])
+
 
     function refreshTodos() {
-        retrieveAllTodosForUsername('in28minutes')
+        retrieveAllTodosForUsername(username)
             .then (response => {
                 setTodos(response.data)
             }
             )
             .catch ((error) => errorResponse(error))
-            .finally (() => console.log('cleanup'))
     }
 
     function errorResponse(error) {
@@ -28,7 +39,7 @@ export default function ListTodosComponent() {
     }
 
     function deleteTodo(id) {
-        deleteTodoById('in28minutes', id)
+        deleteTodoById(username, id)
         .then(
             () => {
                 setMessage(`Delete todo with ${id} successfully`)

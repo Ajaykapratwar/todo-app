@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom'
 import { useState } from 'react'
+import { useAuth } from "./security/AuthContext"
 import axios from 'axios'
 import { retrieveHelloWorldBean, reterieveHelloWorldPathVariable } from './api/HelloWorldApiService'
 
@@ -7,6 +8,10 @@ export default function WelcomeComponent() {
     const { userName } = useParams()
 
     const [message, setMessage] = useState(null)
+
+    const authContext = useAuth()
+
+    const username = authContext.username
 
     function callHelloWorldRestApi() {
         console.log('called')
@@ -57,7 +62,7 @@ export default function WelcomeComponent() {
 
     return (
         <div>
-            <h1>Welcome to the {userName}</h1>
+            <h1>Welcome to the {username}</h1>
             <div className="WelcomeComponent">
                 Manage Your Todos here - <Link to="/todos">Go Here</Link>
             </div>
