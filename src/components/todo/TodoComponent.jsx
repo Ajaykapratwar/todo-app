@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import {useParams, useNavigate} from 'react-router-dom'
-import { retrieveTodoApi, updateTodoApi } from './api/TodoApiService'
+import { createTodoApi, retrieveTodoApi, updateTodoApi } from './api/TodoApiService'
 import { useAuth } from './security/AuthContext'
 import {Formik, Form, Field, ErrorMessage} from 'formik'
+import { moment } from 'moment'
 
 export default function TodoComponent() {
     
@@ -23,13 +24,14 @@ export default function TodoComponent() {
         )
 
     function retrieveTodos(){
-        
-        retrieveTodoApi(username, id)
-        .then(response => {
-            setDescription(response.data.description)
-            setTargetDate(response.data.targetDate)
-        })
-        .catch(error => console.log(error))
+        if(id != -1) { 
+            retrieveTodoApi(username, id)
+            .then(response => {
+                setDescription(response.data.description)
+                setTargetDate(response.data.targetDate)
+            })
+            .catch(error => console.log(error))
+        }
     }
 
     function onSubmit(values) {
@@ -41,11 +43,20 @@ export default function TodoComponent() {
             done: false
         }
         
-        updateTodoApi(username, id, todo)
-        .then(response => {
-            navigate('/todos')
-        })
-        .catch(error => console.log(error))
+        if(id == -1) {
+            createTodoApi(username, todo    )
+            .then(response => {
+                navigate('/todos')
+            })
+            .catch(error => console.log(error))
+        }
+        else {
+            updateTodoApi(username, id, todo)
+            .then(response => {
+                navigate('/todos')
+            })
+            .catch(error => console.log(error))
+        }
     }
 
     function validate(values) {
@@ -58,7 +69,7 @@ export default function TodoComponent() {
             errors.description = 'Enter atleast 5 characters'
         }
 
-        if(values.targetDate == null) {
+        if(values.targetDate == null || values.targetDate == '' || !moment(values.targetDate).isValid()) {
             errors.targetDate = 'Enter a target date'
         }
 

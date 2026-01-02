@@ -13,5 +13,12 @@ const apiClient = axios.create (
 export const retrieveHelloWorldBean
     = () => apiClient.get('/hello-world-bean')
 
+
+//Response to preflight request doesn't pass access control check => Authorization header
+
 export const reterieveHelloWorldPathVariable
-    = (userName) => apiClient.get(`/hello-world/path-variable/${userName}`)
+    = (userName) => apiClient.get(`/hello-world/path-variable/${userName}`,{
+        headers: {
+            Authorization: 'Basic YWpheTpkdW1teQ=='
+        }
+    })
