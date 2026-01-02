@@ -13,8 +13,6 @@ export default function ListTodosComponent() {
 
     const navigate = useNavigate()
 
-    console.log("Auth username:", username)
-
     const targetDate = new Date(today.getFullYear()+12, today.getMonth(), today.getDate())
 
     const [todos, setTodos] = useState([])

@@ -14,3 +14,6 @@ export const deleteTodoById
 
 export const retrieveTodoApi
     = (userName, id) => apiClient.get(`/users/${userName}/todos/${id}`)
+
+export const updateTodoApi
+    = (username, id, todo) => apiClient.put(`/users/${username}/todos/${id}`, todo)
