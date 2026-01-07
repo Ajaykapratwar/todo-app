@@ -38,7 +38,7 @@ export default function WelcomeComponent() {
         //         () => console.log('cleanup')
         //     )
 
-        reterieveHelloWorldPathVariable('Ajay')
+        reterieveHelloWorldPathVariable('Ajay', authContext.token)
             .then (
                 (response) => successfulResponse(response)
             )

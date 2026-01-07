@@ -22,8 +22,8 @@ export default function LoginComponent() {
         setpassword(event.target.value);
     }
 
-    function handleSubmit() {
-        if(authContext.login(userName, password)) {
+    async function handleSubmit() {
+        if(await authContext.login(userName, password)) {
             navigate(`/welcome/${userName}`)
         }
         else {

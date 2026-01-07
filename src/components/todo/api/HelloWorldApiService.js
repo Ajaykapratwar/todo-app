@@ -1,14 +1,8 @@
-import axios from 'axios'
+import { apiClient } from "./ApiClient"
 
 // export function retrieveHelloWorldBean() {
 //     return axios.get('http://localhost:8080/hello-world-bean')
 // }
-
-const apiClient = axios.create (
-    {
-        baseURL: 'http://localhost:8080/'
-    }
-)
 
 export const retrieveHelloWorldBean
     = () => apiClient.get('/hello-world-bean')
@@ -17,8 +11,19 @@ export const retrieveHelloWorldBean
 //Response to preflight request doesn't pass access control check => Authorization header
 
 export const reterieveHelloWorldPathVariable
-    = (userName) => apiClient.get(`/hello-world/path-variable/${userName}`,{
+    = (userName, token) => apiClient.get(`/hello-world/path-variable/${userName}`
+    //     ,{
+    //     headers: {
+    //         Authorization: token
+    //     }
+    // }
+    )
+
+export const executeBasicAuthenticationService
+    = (token) => apiClient.get(`/basicauth`
+        ,{
         headers: {
-            Authorization: 'Basic YWpheTpkdW1teQ=='
+            Authorization: token
         }
-    })
+    }
+)
